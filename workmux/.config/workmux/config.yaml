@@ -24,4 +24,5 @@ panes:
   - command: codex
     focus: true
   - split: horizontal
-    percentage: 33
+    command: "nvim ."
+    percentage: 40
