@@ -1,6 +1,6 @@
 export TERM="screen-256color"
 export COLUMNS="KEY,TYPE,STATUS,PRIORITY,ASSIGNEE,SUMMARY"
-export JIRA_Q="team=Pioneer AND type IN (Task,Bug,Improvement,Epic) AND status IN (Open,'In Progress','In Testing','Code Review',Resolved)"
+export JIRA_Q="team='Analytics AI' AND type IN (Task,Bug,Improvement,Epic) AND status IN (Open,'In Progress','In Testing','Code Review',Resolved, Pending, 'Ready for Testing')"
 export JIRA_CMD="jira issue list -q\"$JIRA_Q\" --updated -30d --plain --columns \"$COLUMNS\""
 
 

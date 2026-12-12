@@ -7,9 +7,28 @@ $directory\
 $git_branch\
 $git_status\
 $aws\
+$gcloud\
 $line_break\
 $os\
 $character"""
+
+[character]
+success_symbol = '[INSERT ❯](bold green)'
+error_symbol = '[INSERT ❯](bold red)'
+vimcmd_symbol = '[NORMAL ❯](bold yellow)'
+
+# Match the main prompt layout, replacing its character module during selection.
+# Activated by the zsh visual-mode hook; native visual detection is fish-only.
+[profiles]
+visual = """
+$directory\
+$git_branch\
+$git_status\
+$aws\
+$gcloud\
+$line_break\
+$os\
+[VISUAL ❯](bold purple) """
 
 [git_commit]
 commit_hash_length = 8
@@ -39,6 +58,12 @@ style = 'fg:grey2'
 style = "yellow"
 symbol = "☁️ "
 format = '[$symbol$profile | $region \[$duration\]]($style)'
+
+# Display the active Google Cloud project.
+[gcloud]
+style = "blue"
+symbol = "󱇶 "
+format = '( [${symbol}${project}]($style) )'
 
 [os.symbols]
 Ubuntu = "󰕈"
