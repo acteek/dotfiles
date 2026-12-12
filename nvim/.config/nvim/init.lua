@@ -337,6 +337,8 @@ telescope.setup({
 		mappings = {
 			i = {
 				["<esc>"] = "close",
+				["<c-j>"] = "move_selection_next",
+				["<c-k>"] = "move_selection_previous",
 			},
 		},
 		sorting_strategy = "ascending",
