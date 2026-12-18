@@ -122,6 +122,10 @@
     "vellum.nvim": {
       "rev": "4ec5d4979f7d3fb08a799a432a71b4c7feee9144",
       "src": "git@github.com:blackhat-7/vellum.nvim.git"
+    },
+    "zdiff.nvim": {
+      "rev": "2fed32c25c99be11b743f5c984f482e974d8ecf8",
+      "src": "git@github.com:martindur/zdiff.nvim.git"
     }
   }
 }

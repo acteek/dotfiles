@@ -500,6 +500,21 @@ require("gitsigns").setup({
 	},
 })
 
+-- Zdiff
+vim.pack.add({
+	{ src = "git@github.com:martindur/zdiff.nvim.git" },
+})
+
+vim.keymap.set("n", "<leader>zd", "<cmd>Zdiff<cr>", { desc = "Review uncommitted changes" })
+
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = "zdiff",
+	callback = function(event)
+		vim.keymap.set("n", "<Tab>", "<cmd>ZdiffToggle<cr>", { buffer = event.buf, desc = "Toggle file diff" })
+		vim.keymap.set("n", "<CR>", "<cmd>ZdiffOpen<cr>", { buffer = event.buf, desc = "Open source location" })
+	end,
+})
+
 -- GitLink
 vim.pack.add({
 	{ src = "git@github.com:claydugo/browsher.nvim.git" },
