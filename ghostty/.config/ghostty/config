@@ -40,3 +40,4 @@ keybind = super+_=new_split:down
 keybind = super+z=toggle_split_zoom
 keybind = super+c=new_tab
 keybind = super+x=close_tab:this
+keybind = shift+insert=paste_from_clipboard

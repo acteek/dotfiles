@@ -3,5 +3,7 @@
   "tui.editor.cursorDown": ["down", "ctrl+n", "ctrl+j"],
   "tui.select.up": ["up", "ctrl+p", "ctrl+k"],
   "tui.select.down": ["down", "ctrl+n", "ctrl+j"],
+  "tui.input.newLine": "shift+enter",
+  "tui.editor.deleteToLineEnd": [],
   "app.model.cycleForward": []
 }

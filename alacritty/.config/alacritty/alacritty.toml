@@ -27,6 +27,9 @@ bold_italic = { family = "JetBrainsMono Nerd Font", style = "Bold Italic" }
 [mouse]
 hide_when_typing = true
 
+[keyboard]
+bindings = [{ key = "Insert", mods = "Shift", action = "Paste" }]
+
 [cursor]
 style = { shape = "Beam", blinking = "Always" }
 
