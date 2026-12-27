@@ -500,6 +500,55 @@ require("gitsigns").setup({
 	},
 })
 
+-- Zdiff
+vim.pack.add({
+	{ src = "git@github.com:martindur/zdiff.nvim.git" },
+})
+
+vim.keymap.set("n", "<leader>zd", "<cmd>Zdiff<cr>", { desc = "Review uncommitted changes" })
+
+vim.keymap.set("n", "<leader>zD", function()
+	local result = vim.system({ "git", "rev-parse", "--show-toplevel" }, {
+		cwd = vim.fn.getcwd(),
+		text = true,
+	}):wait()
+	if result.code ~= 0 then
+		vim.notify("Zdiff requires a Git working tree", vim.log.levels.WARN)
+		return
+	end
+
+	local actions = require("telescope.actions")
+	local action_state = require("telescope.actions.state")
+	builtin.git_branches({
+		cwd = result.stdout:gsub("\n$", ""),
+		prompt_title = "Zdiff base branch",
+		cache_picker = false,
+		attach_mappings = function(_, map)
+			actions.select_default:replace(function(prompt_bufnr)
+				local entry = action_state.get_selected_entry()
+				if not entry then
+					return
+				end
+				actions.close(prompt_bufnr)
+				vim.cmd.Zdiff({ args = { entry.refname } })
+			end)
+			-- Disable the built-in actions that modify Git state.
+			for _, key in ipairs({ "<C-t>", "<C-r>", "<C-a>", "<C-s>", "<C-d>", "<C-y>" }) do
+				map({ "i", "n" }, key, actions.nop)
+			end
+			return true
+		end,
+	})
+end, { desc = "Review changes against a branch" })
+
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = "zdiff",
+	callback = function(event)
+		vim.keymap.set("n", "<Tab>", "<cmd>ZdiffToggle<cr>", { buffer = event.buf, desc = "Toggle file diff" })
+		vim.keymap.set("n", "<CR>", "<cmd>ZdiffOpen<cr>", { buffer = event.buf, desc = "Open source location" })
+	end,
+})
+
 -- GitLink
 vim.pack.add({
 	{ src = "git@github.com:claydugo/browsher.nvim.git" },
