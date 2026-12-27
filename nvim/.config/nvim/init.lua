@@ -126,6 +126,12 @@ vim.lsp.config("metals", {
 vim.lsp.config("tinymist", {
 	settings = {
 		formatterMode = "typstyle",
+		formatterPrintWidth = 100,
+		formatterProseWrap = "fill",
+		fontPaths = { "fonts" },
+		exportPdf = "onSave",
+		outputPath = "$root/build/$name",
+		lint = { enabled = true, when = "onSave" },
 	},
 })
 
