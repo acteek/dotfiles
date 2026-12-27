@@ -123,6 +123,12 @@ vim.lsp.config("metals", {
 	filetypes = { "scala", "sbt" },
 })
 
+vim.lsp.config("tinymist", {
+	settings = {
+		formatterMode = "typstyle",
+	},
+})
+
 vim.lsp.config("jdtls", {
 	settings = {
 		java = {
@@ -150,6 +156,7 @@ vim.lsp.enable({
 	"kotlin_lsp",
 	"jdtls",
 	"rust_analyzer",
+	"tinymist",
 })
 
 --  LSP code actions
@@ -230,6 +237,7 @@ require("nvim-treesitter").install({
 	"groovy",
 	"jsonnet",
 	"mermaid",
+	"typst",
 })
 
 vim.api.nvim_create_autocmd("FileType", {
@@ -319,6 +327,7 @@ require("mason-lspconfig").setup({
 		"kotlin_lsp",
 		"jdtls",
 		"rust_analyzer",
+		"tinymist",
 	},
 })
 
