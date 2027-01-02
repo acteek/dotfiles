@@ -21,8 +21,8 @@ gui:
       - "#d3c6aa" # foreground
     searchingActiveBorderColor:
       - "#dbbc7f" # yellow
-  authorColors:
-    "*": "#7fbbb3"
+    authorColors:
+      "*": "#7fbbb3"
   spinner:
     frames:
       - "⠋"
